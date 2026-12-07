@@ -161,4 +161,5 @@ collections:
         label: Texte complet
         widget: markdown
         required: false
+        editor_components: []   # pas d'insertion d'image : la couverture passe par le champ « Couverture »
         hint: "Pour une histoire offerte gratuitement : coller ici le texte au complet. Il sera publié sur sa propre page (editionscoquerelle.ca/catalogue/nom-de-l-histoire/) et la carte affichera « Lire gratuitement ». Laisser vide pour une histoire vendue (remplir alors le lien Amazon). Laisser une ligne vide entre les paragraphes."
