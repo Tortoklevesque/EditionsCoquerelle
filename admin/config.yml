@@ -194,6 +194,7 @@ collections:
               value_field: "{{slug}}"
               search_fields: [title]
               display_fields: [title]
+              dropdown_threshold: 0   # menu déroulant au lieu de boutons radio
           - name: histoires
             label: Histoires
             label_singular: histoire
@@ -208,3 +209,4 @@ collections:
               value_field: "{{slug}}"
               search_fields: [title]
               display_fields: [title]
+              dropdown_threshold: 0   # menu déroulant au lieu de boutons radio
