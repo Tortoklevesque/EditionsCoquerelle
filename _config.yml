@@ -52,8 +52,6 @@ collections:
   histoires:
     output: true    # une page par histoire (_layouts/histoire.html) : texte complet lisible gratuitement
     permalink: /catalogue/:name/
-  extraits:
-    output: false   # pas de page par extrait : ils sont affichés dans la page Extraits gratuits
 
 exclude:
   - CLAUDE.md
