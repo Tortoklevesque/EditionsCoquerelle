@@ -15,11 +15,28 @@ backend:
 site_url: https://editionscoquerelle.ca
 locale: fr
 
-# Images téléversées : rangées dans images/, référencées /images/nom.jpg
+# Images téléversées : rangées dans images/, référencées /images/nom.webp
 media_folder: images
 public_folder: /images
 
-# Noms de fichiers : sans accents ni espaces (ex. « La bébite » → la-bebite.md)
+# Fichiers téléversés (images, EPUB) :
+# - nom nettoyé automatiquement (« Capture d'écran, le 2026-12-04 à 12.41.32.png » → capture-d-ecran-le-2026-12-04-a-12-41-32.webp) ;
+# - images (JPG, PNG, HEIC…) converties en WebP et réduites à 1200 px au plus (côté le plus long),
+#   assez pour l'écran et pour l'aperçu Facebook, au lieu de plusieurs Mo ;
+# - 25 Mo au plus par fichier.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 25000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1200
+          height: 1200
+
+# Noms des fiches : sans accents ni espaces (ex. « La bébite » → la-bebite.md)
 slug:
   encoding: ascii
   clean_accents: true
@@ -28,7 +45,7 @@ collections:
   - name: livres
     label: Livres
     label_singular: Livre
-    description: "Livres du catalogue. L'ordre d'affichage suit le champ « Ordre »."
+    description: "Livres vendus (sur Amazon). Pour un texte court, offert gratuitement sur le site ou vendu à part, utiliser plutôt « Histoires »."
     folder: _livres
     extension: md
     format: frontmatter
@@ -38,52 +55,65 @@ collections:
     identifier_field: title
     summary: "{{ordre}}. {{title}}"
     sortable_fields: [ordre, title]
-    fields: &champs_oeuvre
-      - { name: title, label: Titre, widget: string }
-      - name: a_venir
+    # Champs communs : définis ici (ancres &), réutilisés tels quels par les histoires (*)
+    fields:
+      - &champ_titre
+        name: title
+        label: Titre
+        widget: string
+        hint: "Titre tel qu'il doit s'afficher sur le site."
+      - &champ_a_venir
+        name: a_venir
         label: "À venir"
         widget: boolean
         default: false
-        hint: "Coché : carte sans lien, titre suivi de « (à venir) »."
-      - name: image
+        hint: "Coché : l'œuvre est annoncée mais pas encore disponible. La carte s'affiche sans lien, avec « (à venir) » après le titre."
+      - &champ_image
+        name: image
         label: Couverture
         widget: image
         required: false
-        hint: "Laisser vide pour afficher « Image à venir »."
+        choose_url: false
+        hint: "Image de la couverture, en hauteur (JPG, PNG ou photo de cellulaire). Elle est renommée et allégée automatiquement au téléversement. Vide : « Image à venir »."
       - name: lien_amazon
         label: Lien Amazon
         widget: string
         required: false
-        hint: "Adresse complète de la fiche Amazon (https://www.amazon.ca/dp/...). Vide : carte sans lien."
-      - name: ordre
+        pattern: ['^https://', "L'adresse doit commencer par https:// : copier l'adresse complète depuis la barre d'adresse de la page Amazon."]
+        hint: "Adresse complète de la fiche Amazon (ex. https://www.amazon.ca/dp/2982553309). Vide : la carte s'affiche sans lien."
+      - &champ_ordre
+        name: ordre
         label: Ordre
         widget: number
         value_type: int
         default: 10
         hint: "Position dans le catalogue (1 = en premier)."
-      - name: vedette
+      - &champ_vedette
+        name: vedette
         label: En vedette sur l'accueil
         widget: boolean
         default: false
-        hint: "Coché : affiché dans l'encadré « Nouvelles » de l'accueil. Aucun élément coché : l'encadré disparaît."
-      - name: vedette_mention
+        hint: "Coché : l'œuvre apparaît dans l'encadré « Nouvelles » de l'accueil. On peut en cocher plusieurs. Aucune cochée : l'encadré disparaît."
+      - &champ_mention
+        name: vedette_mention
         label: Mention en vedette
         widget: string
         required: false
         default: "Maintenant disponible"
-        hint: "Petit bandeau rouge au-dessus du titre dans « Nouvelles » (ex. « Maintenant disponible », « À paraître »). Vide : pas de bandeau."
-      - name: auteur
+        hint: "Petit bandeau rouge au-dessus du titre dans « Nouvelles » (ex. « Maintenant disponible », « À paraître », « Gratuit »). Vide : pas de bandeau. Attention : « Maintenant disponible » sans lien Amazon ni texte complet donne une carte sur laquelle on ne peut pas cliquer."
+      - &champ_auteur
+        name: auteur
         label: Auteur
         widget: string
         required: false
         default: "Simon Lévesque"
-        hint: "Affiché sous le titre dans « Nouvelles »."
+        hint: "Affiché sous le titre dans « Nouvelles » et sur la page Extraits gratuits."
       - &champ_resume
         name: resume
         label: Résumé
         widget: text
         required: false
-        hint: "Affiché avec les extraits sur la page Extraits gratuits (et, pour Tortok, donné à Google). Laisser une ligne vide entre les paragraphes."
+        hint: "Quelques lignes de présentation, affichées avec les extraits sur la page Extraits gratuits (et, pour Tortok, données à Google). Laisser une ligne vide entre les paragraphes."
       - &champ_extraits
         name: extraits
         label: Extraits gratuits
@@ -92,7 +122,7 @@ collections:
         required: false
         collapsed: true
         summary: "{{fields.texte | truncate(80)}}"
-        hint: "Passages affichés au hasard sur la page Extraits gratuits, avec la couverture, le résumé et le lien de l'œuvre. Un extrait par élément de la liste ; on peut en ajouter autant qu'on veut."
+        hint: "Passages affichés au hasard sur la page Extraits gratuits, avec la couverture, le résumé et le lien de l'œuvre. Un extrait par élément de la liste (bouton « Ajouter extrait ») ; on peut en mettre autant qu'on veut. Un extrait laissé vide est ignoré."
         fields:
           - name: texte
             label: Texte de l'extrait
@@ -105,7 +135,7 @@ collections:
   - name: histoires
     label: Histoires
     label_singular: Histoire
-    description: "Histoires du catalogue. Une histoire est soit gratuite (texte complet publié sur le site), soit vendue (lien Amazon)."
+    description: "Histoires du catalogue. Une histoire est soit gratuite (texte complet publié sur le site, champ « Texte complet » en bas de la fiche), soit vendue (champ « Lien Amazon »)."
     folder: _histoires
     extension: md
     format: frontmatter
@@ -115,47 +145,21 @@ collections:
     identifier_field: title
     summary: "{{ordre}}. {{title}}"
     sortable_fields: [ordre, title]
-    # Mêmes champs que les livres, plus le texte complet (corps du fichier), placé en dernier
+    # Mêmes champs que les livres, plus l'EPUB et le texte complet (corps du fichier), placé en dernier
     fields:
-      - { name: title, label: Titre, widget: string }
-      - name: a_venir
-        label: "À venir"
-        widget: boolean
-        default: false
-        hint: "Coché : carte sans lien, titre suivi de « (à venir) »."
-      - name: image
-        label: Couverture
-        widget: image
-        required: false
-        hint: "Laisser vide pour afficher « Image à venir »."
+      - *champ_titre
+      - *champ_a_venir
+      - *champ_image
       - name: lien_amazon
         label: Lien Amazon
         widget: string
         required: false
-        hint: "Adresse complète de la fiche Amazon (https://www.amazon.ca/dp/...). Vide : carte sans lien."
-      - name: ordre
-        label: Ordre
-        widget: number
-        value_type: int
-        default: 10
-        hint: "Position dans le catalogue (1 = en premier)."
-      - name: vedette
-        label: En vedette sur l'accueil
-        widget: boolean
-        default: false
-        hint: "Coché : affiché dans l'encadré « Nouvelles » de l'accueil. Aucun élément coché : l'encadré disparaît."
-      - name: vedette_mention
-        label: Mention en vedette
-        widget: string
-        required: false
-        default: "Maintenant disponible"
-        hint: "Petit bandeau rouge au-dessus du titre dans « Nouvelles » (ex. « Maintenant disponible », « À paraître »). Vide : pas de bandeau."
-      - name: auteur
-        label: Auteur
-        widget: string
-        required: false
-        default: "Simon Lévesque"
-        hint: "Affiché sous le titre dans « Nouvelles »."
+        pattern: ['^https://', "L'adresse doit commencer par https:// : copier l'adresse complète depuis la barre d'adresse de la page Amazon."]
+        hint: "Seulement pour une histoire vendue : adresse complète de la fiche Amazon. Laisser vide pour une histoire gratuite (le texte complet a priorité)."
+      - *champ_ordre
+      - *champ_vedette
+      - *champ_mention
+      - *champ_auteur
       - *champ_resume
       - *champ_extraits
       - name: epub
