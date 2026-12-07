@@ -72,6 +72,8 @@ GitHub Pages supporte Jekyll nativement (pas de build via GitHub Actions nécess
 - **Push automatisé par Claude Code** : possible une fois le repo cloné localement et l'authentification GitHub configurée (`gh auth login`, clé SSH, ou token). Depuis le 2026-11-09, le développeur a demandé de **pousser à chaque modification** (pas de prévisualisation locale possible), puis de vérifier le résultat en ligne dans Chrome. Toujours `git pull --ff-only` avant, et ne committer que les fichiers voulus (vérifier `git status` : Simon ou le développeur peuvent déposer des fichiers entre-temps).
 
 ## En attente de Simon
+- Facultatif : un résumé pour *La Bebitte* (champ « Résumé » de la fiche) ; Simon décide et l'ajoute lui-même dans l'interface au besoin.
+- Search Console : le compte `editionscoquerelle@gmail.com` (« Coquerelle Premium ») est **déconnecté** du Chrome du développeur depuis au moins le 2026-12-07 et le développeur n'en a pas l'accès. Vérification de l'indexation reportée : Simon peut ajouter le compte Google du développeur comme utilisateur de la propriété (Paramètres → Utilisateurs et autorisations), ou vérifier lui-même.
 - Autres images éventuelles (annoncées le 2026-11-09) ; reste de `informations-a-completer.md` (langue, mentions légales, etc.), rien de bloquant.
 - Facultatif : donner un nom d'utilisateur à la page Facebook (adresse actuelle `profile.php?id=…`), puis mettre à jour `facebook_url` et `social.links` dans `_config.yml`.
 - Si Simon modifie la fiche libraire (PDF), mettre aussi à jour `libraires.md`.
@@ -101,6 +103,6 @@ Plan de structure des pages et de la navigation : voir `SITEMAP.md`.
 - Session du 2026-11-10 (avec Simon) : textes Éditeur et Auteur et photo de l'auteur ; favicon ; liens Facebook/Instagram ; courriel de contact `editionscoquerelle@gmail.com` ; cache CSS/JS ; ambiance death metal (adoptée) ; page Libraires (version Web de la fiche PDF) et pieds de Bourtouk → Libraires ; correction du cadrage de Bourtouk détouré ; DNS chez WHC, domaine personnalisé, HTTPS forcé ; Google Search Console (propriété validée, sitemap soumis, indexation de l'accueil demandée). **Site terminé et en ligne.**
 
 ## Étapes suivantes
-1. Dans quelques jours : vérifier dans Search Console que le sitemap est « Réussite » et que les pages sont indexées.
+1. Vérifier dans Search Console que le sitemap est « Réussite » et que les pages sont indexées (dont `/catalogue/la-bebitte/`) : **en suspens**, faute d'accès (voir « En attente de Simon »).
 2. Ajouter Simon ou le développeur comme utilisateurs de la propriété Search Console si besoin (Paramètres → Utilisateurs et autorisations).
 3. Fait le 2026-11-23 : catalogue généré depuis les collections et interface d'administration. Reste : donner l'accès à Simon (jeton GitHub) et tester un ajout réel.
