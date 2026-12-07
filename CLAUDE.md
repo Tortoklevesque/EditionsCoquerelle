@@ -79,6 +79,11 @@ GitHub Pages supporte Jekyll nativement (pas de build via GitHub Actions nécess
 - Si Simon modifie la fiche libraire (PDF), mettre aussi à jour `libraires.md`.
 - Trancher l'ordre du résumé (« ses dettes et son côlon » sur la fiche vs « son côlon et ses dettes » dans le résumé de `_livres/tortok.md`).
 
+## Façon de travailler avec le développeur
+- Compte rendu de session pour Simon : un fichier `comptes-rendus/AAAA-MM-JJ.md` (dossier exclu de git par `.git/info/exclude`, jamais publié), en puces simples, non techniques, une puce par travail terminé ; section « Suggestions » pour les idées à proposer à Simon. Le 2026-12-07, le développeur a demandé, à la fin de chaque échange : le compte rendu à date, l'étape en cours et la liste des étapes à venir.
+- Le développeur a son propre accès à l'interface d'administration et peut y faire les manipulations de contenu lui-même (tests compris) : toujours `git pull --ff-only` avant de travailler, ses commits arrivent sous `jy-cote`.
+- Pièges du poste (PowerShell 5.1) : `Set-Content -Encoding utf8` ajoute un BOM ; un script Python écrit en `-Encoding ascii` remplace les accents par « ? » ; `` `n `` est littéral entre apostrophes. Écrire les scripts avec l'outil d'écriture de fichiers, puis les lancer avec `python`. Les fichiers déposés par l'interface peuvent avoir des fins de ligne CRLF dans la copie de travail.
+
 ## Outils et pièges rencontrés (2026-11-10)
 - **Chrome du développeur** : comptes Google connectés `/u/0/` (développeur), `/u/1/` (autre compte personnel), `/u/2/` = `editionscoquerelle@gmail.com` (compte de l'entreprise, utilisé pour Search Console).
 - **Éditeur de zone WHC** : bloqué (« Tool unavailable on mobile devices », mode texte en lecture seule) si la page fait moins d'environ 1100 px de large ; le panneau latéral de Claude dans Chrome suffit à le déclencher → fermer le panneau ou élargir la fenêtre. Les modifications restent en brouillon jusqu'à « Publier les modifications ». L'extension Claude doit avoir la permission sur `clients.whc.ca`.
@@ -106,4 +111,6 @@ Plan de structure des pages et de la navigation : voir `SITEMAP.md`.
 ## Étapes suivantes
 1. Vérifier dans Search Console que le sitemap est « Réussite » et que les pages sont indexées (dont `/catalogue/la-bebitte/`) : **en suspens**, faute d'accès (voir « En attente de Simon »).
 2. Ajouter Simon ou le développeur comme utilisateurs de la propriété Search Console si besoin (Paramètres → Utilisateurs et autorisations).
-3. Fait le 2026-11-23 : catalogue généré depuis les collections et interface d'administration. Reste : donner l'accès à Simon (jeton GitHub) et tester un ajout réel.
+3. Fait : catalogue généré (2026-11-23) et interface d'administration, testée par de vrais ajouts (Simon le 2026-12-04, le développeur le 2026-12-07) ; tâche terminée le 2026-12-07. Le développeur transmet à Simon le compte rendu `comptes-rendus/2026-12-07.md` et le guide `instructions-simon-admin.md` (deux fichiers locaux, hors git).
+4. À la prochaine couverture téléversée par l'interface (convertie en WebP) : vérifier l'aperçu de partage Facebook (outil de débogage de partage de Facebook) ; si l'image ne s'affiche pas, retirer la conversion WebP (`transformations` dans `admin/config.yml`) ou prévoir une image de partage en JPG.
+5. Pistes écartées pour l'instant (décision du développeur, 2026-12-07) : (a) d'autres liens d'achat que celui d'Amazon (champ par boutique) — à faire seulement si Simon veut publier ailleurs ; (b) une section « Liens » libres (entrevues, articles) — pas pour l'instant ; (c) des liens dans les extraits et le résumé — on laisse tel quel (l'éditeur du texte complet a déjà un bouton de lien).
