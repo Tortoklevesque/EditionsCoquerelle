@@ -52,6 +52,10 @@
     <a href="{{ '/' | relative_url }}" aria-label="Retour à l'accueil">
       <img class="breadcrumb-logo" src="{{ '/images/logo-coquerelle.png' | relative_url }}" alt="">
     </a>
+    {%- if page.collection == "histoires" %}
+    <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
+    <a href="{{ '/catalogue/' | relative_url }}">Catalogue</a>
+    {%- endif %}
     <span class="breadcrumb-separator" aria-hidden="true">&rsaquo;</span>
     <span class="breadcrumb-current">{{ page.title }}</span>
   </nav>

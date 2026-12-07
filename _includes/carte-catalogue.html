@@ -23,5 +23,5 @@
         {%- else -%}
         <div class="card-image-placeholder" aria-hidden="true">Image à venir</div>
         {%- endif %}
-        <p class="card-title">{{ item.title }}{% if item.a_venir %} (à venir){% endif %}{% if oeuvre_lien != "" %} <span class="visually-hidden">({{ oeuvre_action | downcase }}{% if oeuvre_externe %}, nouvel onglet{% endif %})</span>{% endif %}</p>
+        <p class="card-title">{{ item.title }}{% if item.a_venir %} (à venir){% endif %}{% if oeuvre_lien != "" %} <span class="visually-hidden">({{ oeuvre_action }}{% if oeuvre_externe %}, nouvel onglet{% endif %})</span>{% endif %}</p>
 {% if oeuvre_lien != "" %}      </a>{% else %}      </div>{% endif %}
