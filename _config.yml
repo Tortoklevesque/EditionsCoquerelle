@@ -19,6 +19,10 @@ ambiance: metal
 facebook_url: "https://www.facebook.com/profile.php?id=61585730464300"
 instagram_url: "https://www.instagram.com/editionscoquerelle/"
 
+# Statistiques de visites sans cookies (Cloudflare Web Analytics). Jeton public (visible dans
+# le code de la page) ; retirer la ligne pour désactiver le suivi.
+cloudflare_analytics_token: "61021608a64742ad83739d6af1767927"
+
 # Profils sociaux déclarés aux moteurs de recherche (jekyll-seo-tag, propriété sameAs)
 social:
   name: Éditions Coquerelle
