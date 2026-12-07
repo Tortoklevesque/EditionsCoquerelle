@@ -66,7 +66,7 @@ function initCarousels() {
 // le bouton en affiche un autre au hasard. Sans JavaScript, le premier reste visible.
 function initExtraitAleatoire() {
   const button = document.getElementById("extrait-aleatoire");
-  const extraits = Array.from(document.querySelectorAll(".extrait"));
+  const extraits = Array.from(document.querySelectorAll(".extrait-oeuvre"));
   if (!button || extraits.length === 0) return;
 
   let courant = -1;

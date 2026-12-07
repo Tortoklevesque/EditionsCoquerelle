@@ -608,7 +608,11 @@ a.carousel-card:focus-visible .card-title {
   margin-top: 0.75rem;
 }
 
-.extrait[hidden] {
+blockquote.extrait-box {
+  margin: 1rem 0 0;
+}
+
+.extrait-oeuvre[hidden] {
   display: none;
 }
 

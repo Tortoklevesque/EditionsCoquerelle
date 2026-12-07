@@ -78,6 +78,28 @@ collections:
         required: false
         default: "Simon Lévesque"
         hint: "Affiché sous le titre dans « Nouvelles »."
+      - &champ_resume
+        name: resume
+        label: Résumé
+        widget: text
+        required: false
+        hint: "Affiché avec les extraits sur la page Extraits gratuits (et, pour Tortok, donné à Google). Laisser une ligne vide entre les paragraphes."
+      - &champ_extraits
+        name: extraits
+        label: Extraits gratuits
+        label_singular: extrait
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.texte | truncate(80)}}"
+        hint: "Passages affichés au hasard sur la page Extraits gratuits, avec la couverture, le résumé et le lien de l'œuvre. Un extrait par élément de la liste ; on peut en ajouter autant qu'on veut."
+        fields:
+          - name: texte
+            label: Texte de l'extrait
+            widget: markdown
+            buttons: [bold, italic]
+            editor_components: []
+            hint: "Laisser une ligne vide entre les paragraphes."
 
   - name: histoires
     label: Histoires
@@ -92,7 +114,7 @@ collections:
     identifier_field: title
     summary: "{{ordre}}. {{title}}"
     sortable_fields: [ordre, title]
-    # M?mes champs que les livres, plus le texte complet (corps du fichier)
+    # Mêmes champs que les livres, plus le texte complet (corps du fichier), placé en dernier
     fields:
       - { name: title, label: Titre, widget: string }
       - name: a_venir
@@ -133,32 +155,10 @@ collections:
         required: false
         default: "Simon Lévesque"
         hint: "Affiché sous le titre dans « Nouvelles »."
+      - *champ_resume
+      - *champ_extraits
       - name: body
         label: Texte complet
         widget: markdown
         required: false
-        hint: "Pour une histoire offerte gratuitement : coller ici le texte au complet. Il sera publi? sur sa propre page (editionscoquerelle.ca/catalogue/nom-de-l-histoire/) et la carte affichera ? Lire gratuitement ?. Laisser vide pour une histoire vendue (remplir alors le lien Amazon). Laisser une ligne vide entre les paragraphes."
-
-  - name: extraits
-    label: Extraits gratuits
-    label_singular: Extrait
-    description: "Extraits affichés au hasard dans l'encadré de la page Extraits gratuits."
-    folder: _extraits
-    extension: md
-    format: frontmatter
-    create: true
-    delete: true
-    slug: "{{livre}}-{{year}}{{month}}{{day}}-{{hour}}{{minute}}"
-    summary: "{{livre}} — {{slug}}"
-    fields:
-      - name: livre
-        label: Livre
-        widget: relation
-        collection: livres
-        value_field: title
-        search_fields: [title]
-        display_fields: [title]
-      - name: body
-        label: Texte de l'extrait
-        widget: markdown
-        hint: "Laisser une ligne vide entre les paragraphes."
+        hint: "Pour une histoire offerte gratuitement : coller ici le texte au complet. Il sera publié sur sa propre page (editionscoquerelle.ca/catalogue/nom-de-l-histoire/) et la carte affichera « Lire gratuitement ». Laisser vide pour une histoire vendue (remplir alors le lien Amazon). Laisser une ligne vide entre les paragraphes."
