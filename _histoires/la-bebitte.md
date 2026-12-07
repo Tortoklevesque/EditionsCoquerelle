@@ -7,6 +7,12 @@ ordre: 10
 vedette: true
 vedette_mention: Maintenant disponible
 auteur: Simon Lévesque
+resume: ''
+extraits:
+  - texte: |-
+      La première molaire résiste longtemps avant de céder dans un craquement sec et surprenamment bruyant.  Bob recrache sa dent dans l'évier avec une bonne quantité de sang, puis reste quelques secondes immobile, les yeux fermés.
+
+      — Ah… Ça fait du bien.
 ---
 
 **_LA BEBITTE_**
