@@ -540,6 +540,43 @@ a.carousel-card:focus-visible .card-title {
   font-style: italic;
 }
 
+/* Page d'une histoire (_layouts/histoire.html) : couverture centrée, texte en colonne de lecture */
+.oeuvre-entete {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.oeuvre-entete h1 {
+  margin-bottom: 0.25rem;
+}
+
+.oeuvre-auteur {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.oeuvre-entete .cover-image {
+  float: none;
+  display: block;
+  width: min(260px, 70%);
+  margin: 0 auto;
+}
+
+.oeuvre-texte {
+  line-height: 1.7;
+}
+
+.oeuvre-texte img {
+  display: block;
+  max-width: min(260px, 70%);
+  height: auto;
+  margin: 2rem auto 0;
+}
+
+.oeuvre-retour {
+  margin-top: 2.5rem;
+}
+
 /* Lien « Éditions Coquerelle » du footer : même couleur que le texte du footer (contraste sur fond foncé) */
 .footer-name a {
   color: inherit;

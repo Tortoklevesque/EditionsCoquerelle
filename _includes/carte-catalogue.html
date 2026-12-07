@@ -1,8 +1,10 @@
 {%- comment -%}
   Une carte du catalogue (livre ou histoire). Paramètre : include.item (document de _livres/ ou _histoires/).
   - a_venir: true  → carte sans lien, titre suivi de « (à venir) »
-  - lien_amazon    → carte cliquable vers Amazon (nouvel onglet)
+  - texte complet (corps du fichier) → carte cliquable vers la page de l'œuvre (lecture gratuite)
+  - sinon lien_amazon → carte cliquable vers Amazon (nouvel onglet)
   - image          → chemin depuis la racine (/images/...) ou nom de fichier dans images/
+  Règle du lien, commune avec « Nouvelles » : _includes/lien-oeuvre.html
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign src = item.image -%}
@@ -10,8 +12,9 @@
   {%- assign premier = src | slice: 0 -%}
   {%- unless premier == "/" -%}{%- assign src = "/images/" | append: src -%}{%- endunless -%}
 {%- endif -%}
-{%- if item.lien_amazon and item.lien_amazon != "" and item.a_venir != true -%}
-      <a class="carousel-card" href="{{ item.lien_amazon }}" target="_blank" rel="noopener">
+{%- include lien-oeuvre.html item=item -%}
+{%- if oeuvre_lien != "" -%}
+      <a class="carousel-card" href="{{ oeuvre_lien }}"{% if oeuvre_externe %} target="_blank" rel="noopener"{% endif %}>
 {%- else -%}
       <div class="carousel-card">
 {%- endif %}
@@ -20,5 +23,5 @@
         {%- else -%}
         <div class="card-image-placeholder" aria-hidden="true">Image à venir</div>
         {%- endif %}
-        <p class="card-title">{{ item.titre }}{% if item.a_venir %} (à venir){% endif %}{% if item.lien_amazon and item.lien_amazon != "" and item.a_venir != true %} <span class="visually-hidden">(acheter sur Amazon, nouvel onglet)</span>{% endif %}</p>
-{% if item.lien_amazon and item.lien_amazon != "" and item.a_venir != true %}      </a>{% else %}      </div>{% endif %}
+        <p class="card-title">{{ item.title }}{% if item.a_venir %} (à venir){% endif %}{% if oeuvre_lien != "" %} <span class="visually-hidden">({{ oeuvre_action | downcase }}{% if oeuvre_externe %}, nouvel onglet{% endif %})</span>{% endif %}</p>
+{% if oeuvre_lien != "" %}      </a>{% else %}      </div>{% endif %}

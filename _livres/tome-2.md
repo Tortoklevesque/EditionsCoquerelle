@@ -1,5 +1,5 @@
 ---
-titre: "Tome 2"
+title: "Tome 2"
 a_venir: true
 image: ""
 lien_amazon: ""

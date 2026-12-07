@@ -1,0 +1,23 @@
+{%- comment -%}
+  Lien d'une œuvre (livre ou histoire), pour les cartes du catalogue et de « Nouvelles ».
+  Paramètre : include.item. Définit (portée partagée avec l'appelant) :
+  - oeuvre_lien    : adresse, vide si la carte est sans lien
+  - oeuvre_externe : true si le lien ouvre un autre site (nouvel onglet)
+  - oeuvre_action  : texte du bouton (« Lire gratuitement », « Acheter sur Amazon »)
+  Règle : « à venir » → pas de lien ; texte complet → page de l'œuvre sur le site
+  (lecture gratuite) ; sinon lien Amazon s'il est rempli.
+{%- endcomment -%}
+{%- assign oeuvre_lien = "" -%}
+{%- assign oeuvre_externe = false -%}
+{%- assign oeuvre_action = "" -%}
+{%- assign oeuvre_texte = include.item.content | strip_html | strip -%}
+{%- if include.item.a_venir != true -%}
+  {%- if oeuvre_texte != "" -%}
+    {%- assign oeuvre_lien = include.item.url | relative_url -%}
+    {%- assign oeuvre_action = "Lire gratuitement" -%}
+  {%- elsif include.item.lien_amazon and include.item.lien_amazon != "" -%}
+    {%- assign oeuvre_lien = include.item.lien_amazon -%}
+    {%- assign oeuvre_externe = true -%}
+    {%- assign oeuvre_action = "Acheter sur Amazon" -%}
+  {%- endif -%}
+{%- endif -%}

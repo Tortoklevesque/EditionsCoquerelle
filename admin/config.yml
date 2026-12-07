@@ -34,12 +34,12 @@ collections:
     format: frontmatter
     create: true
     delete: true
-    slug: "{{titre}}"
-    identifier_field: titre
-    summary: "{{ordre}}. {{titre}}"
-    sortable_fields: [ordre, titre]
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{ordre}}. {{title}}"
+    sortable_fields: [ordre, title]
     fields: &champs_oeuvre
-      - { name: titre, label: Titre, widget: string }
+      - { name: title, label: Titre, widget: string }
       - name: a_venir
         label: "À venir"
         widget: boolean
@@ -82,17 +82,62 @@ collections:
   - name: histoires
     label: Histoires
     label_singular: Histoire
-    description: "Histoires du catalogue. Dès qu'il y en a une, le carrousel remplace « À venir »."
+    description: "Histoires du catalogue. Une histoire est soit gratuite (texte complet publié sur le site), soit vendue (lien Amazon)."
     folder: _histoires
     extension: md
     format: frontmatter
     create: true
     delete: true
-    slug: "{{titre}}"
-    identifier_field: titre
-    summary: "{{ordre}}. {{titre}}"
-    sortable_fields: [ordre, titre]
-    fields: *champs_oeuvre
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{ordre}}. {{title}}"
+    sortable_fields: [ordre, title]
+    # M?mes champs que les livres, plus le texte complet (corps du fichier)
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - name: a_venir
+        label: "À venir"
+        widget: boolean
+        default: false
+        hint: "Coché : carte sans lien, titre suivi de « (à venir) »."
+      - name: image
+        label: Couverture
+        widget: image
+        required: false
+        hint: "Laisser vide pour afficher « Image à venir »."
+      - name: lien_amazon
+        label: Lien Amazon
+        widget: string
+        required: false
+        hint: "Adresse complète de la fiche Amazon (https://www.amazon.ca/dp/...). Vide : carte sans lien."
+      - name: ordre
+        label: Ordre
+        widget: number
+        value_type: int
+        default: 10
+        hint: "Position dans le catalogue (1 = en premier)."
+      - name: vedette
+        label: En vedette sur l'accueil
+        widget: boolean
+        default: false
+        hint: "Coché : affiché dans l'encadré « Nouvelles » de l'accueil. Aucun élément coché : l'encadré disparaît."
+      - name: vedette_mention
+        label: Mention en vedette
+        widget: string
+        required: false
+        default: "Maintenant disponible"
+        hint: "Petit bandeau rouge au-dessus du titre dans « Nouvelles » (ex. « Maintenant disponible », « À paraître »). Vide : pas de bandeau."
+      - name: auteur
+        label: Auteur
+        widget: string
+        required: false
+        default: "Simon Lévesque"
+        hint: "Affiché sous le titre dans « Nouvelles »."
+      - name: body
+        label: Texte complet
+        widget: markdown
+        required: false
+        hint: "Pour une histoire offerte gratuitement : coller ici le texte au complet. Il sera publi? sur sa propre page (editionscoquerelle.ca/catalogue/nom-de-l-histoire/) et la carte affichera ? Lire gratuitement ?. Laisser vide pour une histoire vendue (remplir alors le lien Amazon). Laisser une ligne vide entre les paragraphes."
 
   - name: extraits
     label: Extraits gratuits
@@ -110,9 +155,9 @@ collections:
         label: Livre
         widget: relation
         collection: livres
-        value_field: titre
-        search_fields: [titre]
-        display_fields: [titre]
+        value_field: title
+        search_fields: [title]
+        display_fields: [title]
       - name: body
         label: Texte de l'extrait
         widget: markdown

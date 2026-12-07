@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- comment -%}
+  Page d'une histoire (_histoires/), adresse /catalogue/<nom-du-fichier>/.
+  Le corps du fichier (champ « Texte complet » de l'interface) est le texte, lisible gratuitement.
+  Sans texte complet : fiche courte (couverture, lien d'achat ou « à venir »).
+{%- endcomment -%}
+{%- assign src = page.image -%}
+{%- if src and src != "" -%}
+  {%- assign premier = src | slice: 0 -%}
+  {%- unless premier == "/" -%}{%- assign src = "/images/" | append: src -%}{%- endunless -%}
+{%- endif -%}
+{%- assign texte = content | strip_html | strip -%}
+<article class="page-content oeuvre">
+  <header class="oeuvre-entete">
+    <h1>{{ page.title }}</h1>
+    {% if page.auteur and page.auteur != "" %}<p class="oeuvre-auteur">{{ page.auteur }}</p>{% endif %}
+    {% if src and src != "" %}<img class="cover-image" src="{{ src | relative_url }}" alt="Couverture de {{ page.title }}">{% endif %}
+  </header>
+
+  {% if page.a_venir %}
+  <p class="a-venir">À venir</p>
+  {% elsif texte != "" %}
+  <div class="oeuvre-texte">
+    {{ content }}
+  </div>
+  {% elsif page.lien_amazon and page.lien_amazon != "" %}
+  <p><a class="button" href="{{ page.lien_amazon }}" target="_blank" rel="noopener">Acheter sur Amazon <span class="visually-hidden">(nouvel onglet)</span></a></p>
+  {% endif %}
+
+  <p class="oeuvre-retour"><a href="{{ '/catalogue/' | relative_url }}">&larr; Retour au catalogue</a></p>
+</article>
