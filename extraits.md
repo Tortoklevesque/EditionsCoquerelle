@@ -12,6 +12,7 @@ permalink: /extraits/
   Un bloc par extrait ; tous cachés sauf un. Le bouton en affiche un autre au hasard
   (initExtraitAleatoire dans assets/js/main.js). Sans JavaScript : le premier reste visible.
 {%- endcomment -%}
+{%- comment -%} Extraits vides (élément ajouté puis laissé blanc dans l'interface) : ignorés. {%- endcomment -%}
 {%- assign oeuvres = site.livres | concat: site.histoires | sort: "ordre" -%}
 {%- assign premier = true -%}
 
@@ -29,6 +30,8 @@ permalink: /extraits/
     {%- unless debut == "/" -%}{%- assign src = "/images/" | append: src -%}{%- endunless -%}
   {%- endif -%}
   {%- for extrait in oeuvre.extraits %}
+  {%- assign texte_extrait = extrait.texte | strip -%}
+  {%- if texte_extrait == "" %}{% continue %}{% endif %}
   <article class="extrait-oeuvre"{% unless premier %} hidden{% endunless %}>
     {%- assign premier = false %}
     {% if src and src != "" %}<img class="cover-image" src="{{ src | relative_url }}" alt="Couverture de {{ oeuvre.title }}{% if oeuvre.auteur and oeuvre.auteur != '' %}, de {{ oeuvre.auteur }}{% endif %}">{% endif %}

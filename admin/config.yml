@@ -97,6 +97,7 @@ collections:
           - name: texte
             label: Texte de l'extrait
             widget: markdown
+            required: false   # un extrait laissé vide ne bloque pas l'enregistrement ; il est ignoré sur le site
             buttons: [bold, italic]
             editor_components: []
             hint: "Laisser une ligne vide entre les paragraphes."
