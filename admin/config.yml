@@ -185,6 +185,8 @@ collections:
             label_singular: livre
             widget: list
             required: false
+            collapsed: true   # lignes repliées : seulement le titre et la poignée de déplacement
+            summary: "{{fields.oeuvre}}"
             hint: "Glisser pour changer l'ordre (le premier s'affiche en premier). Un livre oublié dans cette liste s'affiche quand même, à la fin."
             field:
               name: oeuvre
@@ -200,6 +202,8 @@ collections:
             label_singular: histoire
             widget: list
             required: false
+            collapsed: true   # lignes repliées : seulement le titre et la poignée de déplacement
+            summary: "{{fields.oeuvre}}"
             hint: "Glisser pour changer l'ordre (la première s'affiche en premier). Une histoire oubliée dans cette liste s'affiche quand même, à la fin."
             field:
               name: oeuvre
