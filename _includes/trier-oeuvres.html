@@ -1,0 +1,25 @@
+{%- comment -%}
+  Trie une collection d'œuvres selon _data/ordre.yml (menu « Ordre d'affichage » de l'interface).
+  Paramètres : include.docs (site.livres ou site.histoires), include.liste ("livres" ou "histoires").
+  Résultat (portée partagée avec l'appelant) : oeuvres_triees.
+  - d'abord les œuvres nommées dans la liste, dans cet ordre (nom du fichier sans .md) ;
+  - puis celles qui n'y sont pas (oubliées), par titre : rien ne disparaît du site ;
+  - un nom de la liste qui ne correspond à aucune œuvre (œuvre supprimée) est ignoré ;
+  - une œuvre placée deux fois dans la liste n'est affichée qu'une fois (à sa première place).
+{%- endcomment -%}
+{%- assign ordre_liste = site.data.ordre[include.liste] -%}
+{%- unless ordre_liste -%}{%- assign ordre_liste = "" | split: "" -%}{%- endunless -%}
+{%- assign oeuvres_triees = "" | split: "" -%}
+{%- assign deja_places = "" | split: "" -%}
+{%- for nom in ordre_liste -%}
+  {%- if deja_places contains nom -%}{%- continue -%}{%- endif -%}
+  {%- assign trouvee = include.docs | where: "slug", nom | first -%}
+  {%- if trouvee -%}
+    {%- assign oeuvres_triees = oeuvres_triees | push: trouvee -%}
+    {%- assign deja_places = deja_places | push: nom -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign par_titre = include.docs | sort: "title" -%}
+{%- for doc in par_titre -%}
+  {%- unless deja_places contains doc.slug -%}{%- assign oeuvres_triees = oeuvres_triees | push: doc -%}{%- endunless -%}
+{%- endfor -%}

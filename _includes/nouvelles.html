@@ -1,10 +1,14 @@
 {%- comment -%}
-  Encadré « Nouvelles » de l'accueil : livres et histoires avec « vedette: true », triés par « ordre ».
+  Encadré « Nouvelles » de l'accueil : livres et histoires avec « vedette: true » : les livres, puis les histoires, dans l'ordre du catalogue.
   Champs utilisés : title, image, a_venir, texte complet (corps), lien_amazon, auteur,
   vedette_mention (texte du badge). Règle du lien : _includes/lien-oeuvre.html
   Aucun élément en vedette → encadré absent.
 {%- endcomment -%}
-{%- assign vedettes = site.livres | concat: site.histoires | where: "vedette", true | sort: "ordre" -%}
+{%- include trier-oeuvres.html docs=site.livres liste="livres" -%}
+{%- assign livres = oeuvres_triees -%}
+{%- include trier-oeuvres.html docs=site.histoires liste="histoires" -%}
+{%- assign histoires = oeuvres_triees -%}
+{%- assign vedettes = livres | concat: histoires | where: "vedette", true -%}
 {%- if vedettes.size > 0 %}
 <section class="nouvelles" aria-labelledby="nouvelles-titre">
   <h2 id="nouvelles-titre">Nouvelles</h2>

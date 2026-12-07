@@ -45,7 +45,7 @@ collections:
   - name: livres
     label: Livres
     label_singular: Livre
-    description: "Livres vendus (sur Amazon). Pour un texte court, offert gratuitement sur le site ou vendu à part, utiliser plutôt « Histoires »."
+    description: "Livres vendus (sur Amazon). L'ordre du catalogue se règle dans « Ordre d'affichage ». Pour un texte court, offert gratuitement sur le site ou vendu à part, utiliser plutôt « Histoires »."
     folder: _livres
     extension: md
     format: frontmatter
@@ -53,8 +53,8 @@ collections:
     delete: true
     slug: "{{title}}"
     identifier_field: title
-    summary: "{{ordre}}. {{title}}"
-    sortable_fields: [ordre, title]
+    summary: "{{title}}"
+    sortable_fields: [title]
     # Champs communs : définis ici (ancres &), réutilisés tels quels par les histoires (*)
     fields:
       - &champ_titre
@@ -81,13 +81,6 @@ collections:
         required: false
         pattern: ['^https://', "L'adresse doit commencer par https:// : copier l'adresse complète depuis la barre d'adresse de la page Amazon."]
         hint: "Adresse complète de la fiche Amazon (ex. https://www.amazon.ca/dp/2982553309). Vide : la carte s'affiche sans lien."
-      - &champ_ordre
-        name: ordre
-        label: Ordre
-        widget: number
-        value_type: int
-        default: 10
-        hint: "Position dans le catalogue (1 = en premier)."
       - &champ_vedette
         name: vedette
         label: En vedette sur l'accueil
@@ -135,7 +128,7 @@ collections:
   - name: histoires
     label: Histoires
     label_singular: Histoire
-    description: "Histoires du catalogue. Une histoire est soit gratuite (texte complet publié sur le site, champ « Texte complet » en bas de la fiche), soit vendue (champ « Lien Amazon »)."
+    description: "Histoires du catalogue (ordre : menu « Ordre d'affichage »). Une histoire est soit gratuite (texte complet publié sur le site, champ « Texte complet » en bas de la fiche), soit vendue (champ « Lien Amazon »)."
     folder: _histoires
     extension: md
     format: frontmatter
@@ -143,8 +136,8 @@ collections:
     delete: true
     slug: "{{title}}"
     identifier_field: title
-    summary: "{{ordre}}. {{title}}"
-    sortable_fields: [ordre, title]
+    summary: "{{title}}"
+    sortable_fields: [title]
     # Mêmes champs que les livres, plus l'EPUB et le texte complet (corps du fichier), placé en dernier
     fields:
       - *champ_titre
@@ -156,7 +149,6 @@ collections:
         required: false
         pattern: ['^https://', "L'adresse doit commencer par https:// : copier l'adresse complète depuis la barre d'adresse de la page Amazon."]
         hint: "Seulement pour une histoire vendue : adresse complète de la fiche Amazon. Laisser vide pour une histoire gratuite (le texte complet a priorité)."
-      - *champ_ordre
       - *champ_vedette
       - *champ_mention
       - *champ_auteur
@@ -177,3 +169,42 @@ collections:
         required: false
         editor_components: []   # pas d'insertion d'image : la couverture passe par le champ « Couverture »
         hint: "Pour une histoire offerte gratuitement : coller ici le texte au complet. Il sera publié sur sa propre page (editionscoquerelle.ca/catalogue/nom-de-l-histoire/) et la carte affichera « Lire gratuitement ». Laisser vide pour une histoire vendue (remplir alors le lien Amazon). Laisser une ligne vide entre les paragraphes."
+
+  - name: reglages
+    label: Ordre d'affichage
+    description: "Ordre des livres et des histoires dans le catalogue, la page Extraits gratuits et l'encadré « Nouvelles » (livres d'abord, puis histoires). Faire glisser une ligne par sa poignée pour la déplacer, puis enregistrer."
+    editor:
+      preview: false
+    files:
+      - name: ordre
+        label: Ordre d'affichage
+        file: _data/ordre.yml
+        fields:
+          - name: livres
+            label: Livres
+            label_singular: livre
+            widget: list
+            required: false
+            hint: "Glisser pour changer l'ordre (le premier s'affiche en premier). Un livre oublié dans cette liste s'affiche quand même, à la fin."
+            field:
+              name: oeuvre
+              label: Livre
+              widget: relation
+              collection: livres
+              value_field: "{{slug}}"
+              search_fields: [title]
+              display_fields: [title]
+          - name: histoires
+            label: Histoires
+            label_singular: histoire
+            widget: list
+            required: false
+            hint: "Glisser pour changer l'ordre (la première s'affiche en premier). Une histoire oubliée dans cette liste s'affiche quand même, à la fin."
+            field:
+              name: oeuvre
+              label: Histoire
+              widget: relation
+              collection: histoires
+              value_field: "{{slug}}"
+              search_fields: [title]
+              display_fields: [title]

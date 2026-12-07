@@ -13,7 +13,11 @@ permalink: /extraits/
   (initExtraitAleatoire dans assets/js/main.js). Sans JavaScript : le premier reste visible.
 {%- endcomment -%}
 {%- comment -%} Extraits vides (élément ajouté puis laissé blanc dans l'interface) : ignorés. {%- endcomment -%}
-{%- assign oeuvres = site.livres | concat: site.histoires | sort: "ordre" -%}
+{%- include trier-oeuvres.html docs=site.livres liste="livres" -%}
+{%- assign livres = oeuvres_triees -%}
+{%- include trier-oeuvres.html docs=site.histoires liste="histoires" -%}
+{%- assign histoires = oeuvres_triees -%}
+{%- assign oeuvres = livres | concat: histoires -%}
 {%- assign premier = true -%}
 
 <div class="page-content">

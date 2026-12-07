@@ -1,9 +1,11 @@
 {%- comment -%}
-  Catalogue généré à partir des collections _livres/ et _histoires/ (triées par le champ « ordre »).
+  Catalogue généré à partir des collections _livres/ et _histoires/ (ordre : _data/ordre.yml, menu « Ordre d'affichage » de l'interface ; _includes/trier-oeuvres.html).
   Section Histoires : « À venir » tant que la collection est vide, sinon carrousel.
 {%- endcomment -%}
-{%- assign livres = site.livres | sort: "ordre" -%}
-{%- assign histoires = site.histoires | sort: "ordre" -%}
+{%- include trier-oeuvres.html docs=site.livres liste="livres" -%}
+{%- assign livres = oeuvres_triees -%}
+{%- include trier-oeuvres.html docs=site.histoires liste="histoires" -%}
+{%- assign histoires = oeuvres_triees -%}
 <section class="catalogue-section">
   <h2>Livres</h2>
   {% if livres.size > 0 -%}
