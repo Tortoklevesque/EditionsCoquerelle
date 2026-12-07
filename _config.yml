@@ -45,6 +45,10 @@ defaults:
       type: histoires
     values:
       layout: histoire
+      # Sinon jekyll-seo-tag prend la 1re ligne du texte (ex. « LA BEBITTE ») comme description
+      description: "Une histoire de Simon Lévesque, publiée par les Éditions Coquerelle : des publications de mauvais goût pour le monde qui n'aime pas lire."
+      seo:
+        type: CreativeWork
 
 collections:
   livres:
