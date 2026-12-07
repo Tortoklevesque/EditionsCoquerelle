@@ -17,6 +17,12 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.auteur and page.auteur != "" %}<p class="oeuvre-auteur">{{ page.auteur }}</p>{% endif %}
     {% if src and src != "" %}<img class="cover-image" src="{{ src | relative_url }}" alt="Couverture de {{ page.title }}">{% endif %}
+    {%- if page.epub and page.epub != "" and page.a_venir != true %}
+    <p class="oeuvre-telechargement">
+      <a class="button" href="{{ page.epub | relative_url }}" download>Télécharger en EPUB</a>
+      <span class="oeuvre-telechargement-note">Livre numérique, pour liseuse ou application de lecture.</span>
+    </p>
+    {%- endif %}
   </header>
 
   {% if page.a_venir %}

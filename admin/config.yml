@@ -158,6 +158,15 @@ collections:
         hint: "Affiché sous le titre dans « Nouvelles »."
       - *champ_resume
       - *champ_extraits
+      - name: epub
+        label: Livre numérique (EPUB)
+        widget: file
+        required: false
+        accept: ".epub,application/epub+zip"
+        choose_url: false
+        media_folder: /fichiers
+        public_folder: /fichiers
+        hint: "Facultatif, pour une histoire gratuite : fichier .epub à télécharger. Un bouton « Télécharger en EPUB » s'affiche alors sur la page de l'histoire. Fichier rangé dans le dossier fichiers/."
       - name: body
         label: Texte complet
         widget: markdown

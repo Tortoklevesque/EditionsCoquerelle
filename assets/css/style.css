@@ -562,6 +562,21 @@ a.carousel-card:focus-visible .card-title {
   margin: 0 auto;
 }
 
+.oeuvre-telechargement {
+  margin-top: 1.5rem;
+}
+
+.oeuvre-telechargement .button {
+  margin-top: 0;
+}
+
+.oeuvre-telechargement-note {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
 .oeuvre-texte {
   line-height: 1.7;
 }
