@@ -1,7 +1,7 @@
 ---
 titre: La Bebitte
 a_venir: false
-image: /images/Capture d’écran, le 2026-12-04 à 12.41.32.png
+image: /images/la-bebitte.jpg
 lien_amazon: ''
 ordre: 10
 vedette: true
