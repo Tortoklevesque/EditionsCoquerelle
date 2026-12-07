@@ -407,4 +407,4 @@ Simon Lévesque
 
 P.S. Parles-en à tes chums, donne ce petit livre à quelqu’un  après l’avoir lu, câlice le dans les vidanges si t’as pas aimé ça… T’as le goût de t’partir un sideline, de photocopier mon histoire pis d’la vendre su’l coin d’la rue? Chu down pour ça itou … tant que tu indiques clairement qu’il s’agit d’une publications des Éditions Coquerelle et que Simon Lévesque est l’auteur (sérieux…niaise pas avec ça. C’est un estie de malade le gars…)
 
-\* \* \*![Couverture de La Bebitte](/images/la-bebitte.jpg)
+\* \* \*
